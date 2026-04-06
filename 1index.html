@@ -1,0 +1,221 @@
+<html>
+<head>
+<title>Secret Surprise 💗</title>
+
+<style>
+body {
+  margin: 0;
+  text-align: center;
+  background: black;
+  color: white;
+  font-family: Arial;
+}
+
+/* Loading screen */
+#loading {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: lime;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background video */
+video.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Typing */
+#typing {
+  font-size: 24px;
+  margin-top: 10px;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: 0;
+  font-size: 24px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: yellow;
+  border-radius: 50%;
+  animation: explode 1s linear forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+/* Love letter */
+#letter {
+  display: none;
+  background: white;
+  color: black;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">🔓 Initializing Surprise...</div>
+
+<h1>TYPE YOUR PARTNER NAME 💗</h1>
+<input type="text" id="name">
+<br><br>
+<button onclick="start()">Unlock</button>
+
+<div id="output"></div>
+<div id="typing"></div>
+
+<button id="loveBtn" onclick="showLetter()" style="display:none;">
+💌 Open Secret Letter
+</button>
+
+<div id="letter">
+  <h2>💗 For You 💗</h2>
+  <p>
+    You are the most beautiful part of my life 💗<br>
+    Every moment with you is special ✨<br>
+    I just want to see you smile forever 😊
+  </p>
+</div>
+
+<audio id="song">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+// Fake loading
+setTimeout(() => {
+  document.getElementById("loading").style.display = "none";
+}, 2000);
+
+function start() {
+  let name = document.getElementById("name").value.toLowerCase().trim();
+  let output = document.getElementById("output");
+  let typing = document.getElementById("typing");
+
+  output.innerHTML = "";
+  typing.innerHTML = "";
+
+  if (name === "nancy") {
+
+    document.getElementById("song").play();
+
+    output.innerHTML = `
+      <img src="nancy.jpg" width="200">
+      <br><br>
+      <video class="bg" autoplay muted loop>
+        <source src="video.mp4">
+      </video>
+    `;
+
+    typeText("💗 Darwin nishyy..."YOU ARE MY FAVORITE CHAPTER IN THIS BEAUTIFUL STORY CALLED LIFE" 😏");
+
+  } else if (name === "darwin") {
+
+    document.getElementById("song").play();
+
+    output.innerHTML = `
+      <img src="darwin.jpg" width="200">
+      <br><br>
+      <video class="bg" autoplay muted loop>
+        <source src="video.mp4">
+      </video>
+    `;
+
+    typeText("nansyyy....💗🦋 "YOU ARE MY FAVORITE CHAPTER IN THIS BEAUTIFUL STORY CALLED LIFE" 🦋💗");
+
+  } else {
+    output.innerHTML = "<h2>🚫 Access Denied</h2>";
+    return;
+  }
+
+  // show love button
+  document.getElementById("loveBtn").style.display = "inline-block";
+
+  // repeat messages
+  for (let i = 0; i < 200; i++) {
+    output.innerHTML += "<div>💗 You are special in my life ....love you soo muchh 💗</div>";
+  }
+
+  setInterval(createHeart, 300);
+  setInterval(createFirework, 500);
+}
+
+// Typing effect
+function typeText(text) {
+  let i = 0;
+  let typing = document.getElementById("typing");
+
+  let interval = setInterval(() => {
+    typing.innerHTML += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 80);
+}
+
+// Love letter
+function showLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+// Hearts
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+// Fireworks
+function createFirework() {
+  let f = document.createElement("div");
+  f.className = "firework";
+
+  let x = (Math.random() - 0.5) * 200 + "px";
+  let y = (Math.random() - 0.5) * 200 + "px";
+
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.top = Math.random() * 100 + "vh";
+
+  f.style.setProperty('--x', x);
+  f.style.setProperty('--y', y);
+
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 1000);
+}
+</script>
+
+</body>
+</html>
